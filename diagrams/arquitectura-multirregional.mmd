@@ -1,0 +1,28 @@
+flowchart LR
+  subgraph VA["Norte de Virginia · us-east-1"]
+    VPC1["NorteVirginiaP-vpc\n10.0.0.0/18"]
+    PUB1["Subredes públicas\nus-east-1a / us-east-1b"]
+    PRIV1["Subredes privadas\nus-east-1a / us-east-1b"]
+    WIN["4 instancias EC2\nWindows Server"]
+    RDS1[("RDS MySQL\nPrincipal") ]
+    NAT1["NAT Gateway"]
+    VPC1 --> PUB1
+    VPC1 --> PRIV1
+    PUB1 --> WIN
+    PRIV1 --> RDS1
+    PUB1 --> NAT1
+  end
+  subgraph OH["Ohio · us-east-2"]
+    VPC2["OhioP-vpc\n10.11.0.0/18"]
+    PUB2["Subredes públicas\nus-east-2a / us-east-2b"]
+    PRIV2["Subredes privadas\nus-east-2a / us-east-2b"]
+    UB["4 instancias EC2\nUbuntu Server"]
+    RDS2[("RDS MySQL\nRéplica") ]
+    NAT2["NAT Gateway"]
+    VPC2 --> PUB2
+    VPC2 --> PRIV2
+    PUB2 --> UB
+    PRIV2 --> RDS2
+    PUB2 --> NAT2
+  end
+  RDS1 == "Replicación regional" ==> RDS2
